@@ -1,0 +1,22 @@
+[tool.poetry]
+name = "mon-projet-data"
+version = "0.1.0"
+description = ""
+authors = ["BRYAN KEMAJOU NSAGUET Stanley <stanley.bryankemajounsaguet@esiea.fr>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.10"
+fastapi = "*"
+nicegui = "*"
+uvicorn = "*"
+requests = "*"
+pydantic-settings = "*"
+
+[tool.poetry.group.dev.dependencies]
+ipykernel = "*"
+jupyterlab = "*"
+
+[build-system]
+requires = ["poetry-core>=1.7.0"]
+build-backend = "poetry.core.masonry.api"
