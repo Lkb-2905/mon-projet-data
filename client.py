@@ -10,18 +10,14 @@ class GeoClient:
         response = requests.get(url, timeout=5)
 
         if response.status_code != 200:
-            raise Exception(f"Erreur {response.status_code}: {response.text}")
+            raise Exception(f"Erreur {response.status_code}")
 
         return response.json()
 
 
-# ===============================
-# Programme principal (OBLIGATOIRE)
-# ===============================
+# Programme principal (OBLIGATOIRE pour le TP)
 if __name__ == "__main__":
-    # Adresse de ton serveur FastAPI local
     host = "http://127.0.0.1:8000"
-
     client = GeoClient(host)
 
     result = client.query_ip("8.8.8.8")
