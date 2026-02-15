@@ -1,78 +1,84 @@
-# Dossier de Consultation des Entreprises (DCE) - Projet de Localisation IP
+# 🌍 Projet de Localisation IP
 
-## 1. Contexte du Projet
-Ce projet vise à fournir une solution logicielle complète permettant la géolocalisation d'adresses IP via une interface utilisateur moderne et intuitive. Le système se compose d'un serveur API backend et de deux clients (CLI et GUI/Web).
+![Python](https://img.shields.io/badge/python-3.10%2B-blue?style=for-the-badge&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi)
+![NiceGUI](https://img.shields.io/badge/NiceGUI-Success?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Operational-brightgreen?style=for-the-badge)
 
-## 2. Besoins Fonctionnels
-Le système doit répondre aux exigences suivantes :
-*   **Géolocalisation IP** : Récupération précise des données de géolocalisation (Pays, Ville, Latitude, Longitude, Organisation) pour une adresse IP donnée.
-*   **Interface Utilisateur** : Une interface graphique web accessible localement et à distance.
-*   **Cartographie Interactive** : Visualisation des positions géographiques sur une carte interactive (Leaflet).
-*   **Historique** : Conservation et affichage de l'historique des recherches de la session courante.
-*   **Accessibilité Réseau** : Le service doit être accessible depuis n'importe quelle machine du réseau local.
+> **Une solution complète et moderne pour la géolocalisation d'adresses IP en temps réel.**
 
-## 3. Architecture Technique
-Le projet repose sur une architecture client-serveur moderne utilisant Python :
+---
 
-### 3.1 Backend (`webserv.py`)
-*   **Framework** : FastAPI
-*   **Fonction** : Expose une API REST pour interroger un service de géolocalisation tiers.
-*   **Port** : 8000
-*   **Sécurité** : Gestion des erreurs HTTP et validation des entrées.
+## 📸 Aperçu
 
-### 3.2 Frontend (`client_ui.py`)
-*   **Framework** : NiceGUI (basé sur Vue.js/Quasar)
-*   **Fonction** : Interface utilisateur riche et responsive.
-*   **Port** : 8080
-*   **Fonctionnalités Clés** :
-    *   Saisie d'adresse IP.
-    *   Affichage des résultats sous forme textuelle.
-    *   Carte interactive OpenStreetMap intégrée.
-    *   Liste d'historique dynamique.
+![Interface Utilisateur](screenshot.png)
+*(Veuillez déposer votre capture d'écran ici sous le nom `screenshot.png`)*
 
-### 3.3 Client Ligne de Commande (`client.py`)
-*   **Fonction** : Outil simple pour tester l'API depuis un terminal.
+---
 
-## 4. Guide d'Installation
+## ⚡ Démarrage Rapide
 
-### 4.1 Prérequis
-*   Python 3.10 ou supérieur
-*   Poetry (Gestionnaire de dépendances)
-*   Connexion Internet (pour l'API de géolocalisation et les tuiles de carte)
+Suivez ces instructions précises pour lancer le projet en moins de 2 minutes.
 
-### 4.2 Installation
-```bash
-# Cloner le dépôt
-git clone https://gitlab.esiea.fr/stanley.bryankemajounsaguet/mon-projet-data.git
+### 1. Prérequis
+Assurez-vous d'avoir installé :
+*   **Python 3.10+**
+*   **Poetry** (Gestionnaire de dépendances)
+
+### 2. Installation
+Ouvrez votre terminal (PowerShell ou CMD) et exécutez :
+
+```powershell
+# 1. Entrez dans le dossier du projet
 cd mon-projet-data
 
-# Installer les dépendances
+# 2. Installez les dépendances
 poetry install
 ```
 
-## 5. Guide d'Utilisation
+### 3. Exécution
+⚠️ **IMPORTANT : Vous devez ouvrir DEUX terminaux séparés.**
 
-### 5.1 Démarrage du Serveur API
-```bash
-poetry run uvicorn webserv:app --host 0.0.0.0 --port 8000 --reload
+#### Terminal 1 : Le Serveur (Backend)
+Lance API qui communique avec le service de géolocalisation.
+```powershell
+cd mon-projet-data
+poetry run uvicorn webserv:app --host 127.0.0.1 --port 8000 --reload
 ```
-Le serveur sera accessible sur `http://localhost:8000` (et sur l'IP réseau).
 
-### 5.2 Démarrage de l'Interface Utilisateur
-```bash
+#### Terminal 2 : L'Interface (Frontend)
+Lance l'interface graphique dans votre navigateur.
+```powershell
+cd mon-projet-data
 poetry run python client_ui.py
 ```
-L'interface sera accessible sur `http://localhost:8080` (et sur l'IP réseau).
-
-### 5.3 Utilisation
-1.  Ouvrir le navigateur à l'adresse indiquée.
-2.  Saisir une adresse IP (ex: `8.8.8.8`) dans le champ de recherche.
-3.  Cliquer sur **Localiser** ou appuyer sur *Entrée*.
-4.  Consulter les détails dans l'historique et voir le marqueur sur la carte.
-
-## 6. Maintenance et Évolutions
-Le code est structuré pour être facilement maintenable. Les fichiers sources sont situés à la racine du projet `mon-projet-data`.
-*   **Améliorations futures possibles** : Persistance de l'historique (base de données), authentification utilisateur, support HTTPS.
+👉 L'application s'ouvrira automatiquement sur : `http://localhost:8080`
 
 ---
+
+## 🏗️ Architecture
+
+Ce projet repose sur une architecture client-serveur robuste :
+
+| Composant | Technologie | Description |
+| :--- | :--- | :--- |
+| **Backend** | **FastAPI** | API REST performante gérant la logique métier et les appels externes. |
+| **Frontend** | **NiceGUI** | Interface web réactive, incluant une carte interactive (Leaflet) et un historique. |
+| **Client CMD** | **Python** | Outil ligne de commande pour des tests rapides via le terminal. |
+
+---
+
+## 🛠️ Dépannage
+
+### ❌ Erreur : `WinError 10061` (Connexion refusée)
+*   **Cause** : Le client essaie de se connecter au serveur, mais celui-ci n'est pas allumé.
+*   **Solution** : Assurez-vous que le **Terminal 1** (Serveur) est bien lancé et ne contient pas d'erreurs **AVANT** de lancer le Terminal 2.
+
+### ❌ Erreur : `Poetry could not find a pyproject.toml`
+*   **Cause** : Vous êtes dans le mauvais dossier.
+*   **Solution** : Tapez `cd mon-projet-data` pour entrer dans le sous-dossier contenant les fichiers du projet.
+
+---
+
+## 👤 Auteurs
 **Contact Technique** : KAMENI TCHOUATCHEU GAETAN BRUNEL
